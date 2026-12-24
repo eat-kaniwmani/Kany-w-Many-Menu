@@ -184,6 +184,7 @@ section{padding-top:8px}
 .story .story-end{margin-top:14px;font-weight:800;font-size:clamp(16px,4.4vw,19px);color:var(--red)}
 
 /* empty state */
+.tax{margin-top:14px;text-align:center;font-size:12.5px;font-weight:700;color:var(--mute);opacity:.85}
 .empty{max-width:420px;margin:50px auto 10px;text-align:center;color:var(--mute);font-weight:700;line-height:1.8}
 .empty b{display:block;font-size:44px;line-height:1.2;margin-bottom:6px}
 
@@ -203,6 +204,12 @@ footer .logo-img{width:min(260px,70vw);margin:0 auto;height:auto}
 .btn:active{transform:scale(.96);filter:brightness(.94)}
 .btn.wa{background:#1FA855}
 .btn.loc{background:var(--gold);color:var(--ink)}
+.social{display:flex;justify-content:center;gap:14px;margin-top:24px}
+.social a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;transition:transform .2s,background .2s;touch-action:manipulation}
+.social a svg{width:22px;height:22px;fill:currentColor}
+.social a:active{transform:scale(.92)}
+@media(hover:hover){.social a:hover{background:var(--gold);color:var(--ink);transform:translateY(-3px)}}
+.social-t{margin-top:22px;font-size:14px;opacity:.85}
 .addr{margin-top:22px;font-weight:700;font-size:16px;line-height:1.9;opacity:.95}
 .small{margin-top:16px;font-size:12.5px;line-height:1.9;opacity:.6}
 
@@ -313,6 +320,12 @@ html.js .sep.in svg{animation:glyph .6s cubic-bezier(.2,.9,.3,1.2) both;animatio
       اللوكيشن
     </a>
   </div>
+  <p class="social-t">تابعونا على السوشيال ميديا</p>
+  <div class="social">
+    <a href="https://www.facebook.com/feteerkanywmany" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8S15.6 3.5 14.3 3.5c-2.7 0-4.4 1.6-4.4 4.5v2.5H7v3.3h2.9V22z"/></svg></a>
+    <a href="https://www.instagram.com/feteerkanywmany" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+    <a href="https://www.tiktok.com/@feteerkanywmany" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.4a6 6 0 1 0 5.1 5.9V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8A4.3 4.3 0 0 1 16.6 2z"/></svg></a>
+  </div>
   <p class="addr">مول اسكاي بلاز - شيراتون<br>المشير أحمد إسماعيل</p>
   <p class="small">الأسعار بالجنيه المصري<br>يضاف 12% خدمة و 14% ضريبة</p>
 </footer>
@@ -369,8 +382,8 @@ const SECTIONS = [
       sizes:[['صغير',140],['وسط',220],['كبير',300]],
       chips:['عسل أسود','عسل نحل','سمن بلدي','جبنة قديمة'] },
     items:[
-      ['مشلتت لحم مفروم',240,'لحمة مفرومة بلدي متبلة','مشلتت لحم مفروم'],
-      ['مشلتت ميكس لحوم',220,'موتزاريلا - رومي - تركي مدخن - بيف','مشلتت ميكس لحوم']
+      ['مشلتت لحم مفروم',470,'لحمة مفرومة بلدي متبلة','مشلتت لحم مفروم'],
+      ['مشلتت ميكس لحوم',500,'موتزاريلا - رومي - تركي مدخن - بيف','مشلتت ميكس لحوم']
     ]},
   { id:'fryzo', title:'فرايزو', thumb:'فرايزو باربكيو',
     items:[
@@ -461,6 +474,7 @@ function renderSection(s){
   } else {
     h += '<div class="grid">' + s.items.map(([n, p, d, k]) => card(n, p, d, k)).join('') + '</div>';
   }
+  if(s.type !== 'story') h += '<p class="tax">يضاف 12% خدمة و 14% ضريبة</p>';
   return h + '</section>';
 }
 
